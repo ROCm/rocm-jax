@@ -99,7 +99,7 @@ jobs:
     # therock-config matrix.
     needs: therock-config
     name: >-
-      TheRock ${{ matrix.therock.therock-version || 'latest' }},
+      TheRock ${{ matrix.therock.therock-version || 'nightly-fragalloc-off' }},
       ${{ matrix.install-llvm && 'with' || 'without' }} LLVM
     runs-on: ${{ matrix.runner-label }}
     strategy:
@@ -128,7 +128,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build TheRock base docker image
         run: |
-          ver_slug="${{ matrix.therock.therock-version || 'latest' }}"
+          ver_slug="${{ matrix.therock.therock-version || 'nightly-fragalloc-off' }}"
           ver_slug="${ver_slug//+/.}"; ver_slug="${ver_slug// /}" # Match ci_build's sanitizing
           if [ "${{ matrix.install-llvm }}" = "true" ]; then
             image_tag="jax-dev-ubu24.therock-${ver_slug}"
@@ -177,7 +177,7 @@ jobs:
           INSTALL_LLVM: ${{ matrix.install-llvm }}
           THEROCK_VERSION: ${{ matrix.therock.therock-version }}
         run: |
-          ver_slug="${THEROCK_VERSION:-latest}"
+          ver_slug="${THEROCK_VERSION:-nightly-fragalloc-off}"
           ver_slug="${ver_slug//+/.}"; ver_slug="${ver_slug// /}" # Match ci_build's sanitizing
           if [ "$INSTALL_LLVM" = "true" ]; then
             image_tag="jax-dev-ubu24.therock-${ver_slug}"
@@ -206,7 +206,7 @@ jobs:
           INSTALL_LLVM: ${{ matrix.install-llvm }}
           THEROCK_VERSION: ${{ matrix.therock.therock-version }}
         run: |
-          ver_slug="${THEROCK_VERSION:-latest}"
+          ver_slug="${THEROCK_VERSION:-nightly-fragalloc-off}"
           ver_slug="${ver_slug//+/.}"; ver_slug="${ver_slug// /}" # Match ci_build's sanitizing
           if [ "$INSTALL_LLVM" = "true" ]; then
             image_tag="jax-dev-ubu24.therock-${ver_slug}"
@@ -223,7 +223,7 @@ jobs:
     # TheRock manylinux builder image. Follows the same therock-config matrix
     # as the TheRock base images.
     needs: therock-config
-    name: "TheRock ${{ matrix.therock.therock-version || 'latest' }}, manylinux"
+    name: "TheRock ${{ matrix.therock.therock-version || 'nightly-fragalloc-off' }}, manylinux"
     runs-on: amd-do-linux.jax.cpu
     strategy:
       fail-fast: false
@@ -251,7 +251,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build TheRock manylinux docker image
         run: |
-          ver_slug="${{ matrix.therock.therock-version || 'latest' }}"
+          ver_slug="${{ matrix.therock.therock-version || 'nightly-fragalloc-off' }}"
           ver_slug="${ver_slug//+/.}"; ver_slug="${ver_slug// /}" # Match ci_build's sanitizing
           image_tag="jax-manylinux_2_28-therock-${ver_slug}"
           docker build -f docker/manylinux/Dockerfile.jax-manylinux_2_28-therock \
@@ -289,7 +289,7 @@ jobs:
         env:
           THEROCK_VERSION: ${{ matrix.therock.therock-version }}
         run: |
-          ver_slug="${THEROCK_VERSION:-latest}"
+          ver_slug="${THEROCK_VERSION:-nightly-fragalloc-off}"
           ver_slug="${ver_slug//+/.}"; ver_slug="${ver_slug// /}" # Match ci_build's sanitizing
           image_tag="jax-manylinux_2_28-therock-${ver_slug}"
           ghcr_base="ghcr.io/rocm/${image_tag}"
@@ -313,7 +313,7 @@ jobs:
         env:
           THEROCK_VERSION: ${{ matrix.therock.therock-version }}
         run: |
-          ver_slug="${THEROCK_VERSION:-latest}"
+          ver_slug="${THEROCK_VERSION:-nightly-fragalloc-off}"
           ver_slug="${ver_slug//+/.}"; ver_slug="${ver_slug// /}" # Match ci_build's sanitizing
           image_tag="jax-manylinux_2_28-therock-${ver_slug}"
           ghcr_base="ghcr.io/rocm/${image_tag}"
